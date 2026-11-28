@@ -112,8 +112,9 @@ android {
 		lite {
 			dimension "version"
 
-			applicationIdSuffix ".lite"
-			resValue "string", "app_id", androidApplicationId + applicationIdSuffix
+			// Personal build: own application id so it installs next to the official app.
+			applicationId "com.da4sakenguy.cryptomator"
+			resValue "string", "app_id", "com.da4sakenguy.cryptomator"
 		}
 
 		accrescent {
@@ -165,6 +166,15 @@ android {
 	}
 
 	namespace 'org.cryptomator.presentation'
+}
+
+// Personal build: only the lite flavor (no API-key cloud providers) is ever built.
+androidComponents {
+	beforeVariants(selector().all()) { variantBuilder ->
+		if (variantBuilder.flavorName != "lite") {
+			variantBuilder.enable = false
+		}
+	}
 }
 
 dependencies {

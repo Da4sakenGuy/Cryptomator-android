@@ -175,6 +175,13 @@ class CloudSettingsPresenter @Inject constructor( //
 				CloudTypeModel.BOX -> {
 					true
 				}
+				// Personal build: local storage only, the app has no internet permission.
+				CloudTypeModel.WEBDAV -> {
+					true
+				}
+				CloudTypeModel.S3 -> {
+					true
+				}
 				else -> false
 			}
 		}

@@ -46,6 +46,9 @@ class ChooseCloudServicePresenter @Inject constructor( //
 			cloudTypeModels.remove(CloudTypeModel.SHAREPOINT)
 			cloudTypeModels.remove(CloudTypeModel.PCLOUD)
 			cloudTypeModels.remove(CloudTypeModel.BOX)
+			// Personal build: local storage only, the app has no internet permission.
+			cloudTypeModels.remove(CloudTypeModel.WEBDAV)
+			cloudTypeModels.remove(CloudTypeModel.S3)
 		}
 
 		view?.render(cloudTypeModels)

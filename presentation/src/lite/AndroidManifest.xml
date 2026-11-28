@@ -1,12 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
 
 	<!-- Required to send intent to F-Droid app -->
 	<queries>
 		<package android:name="org.fdroid.fdroid" />
 	</queries>
 
-	<!-- Required to self update Cryptomator in the F-Droid main variant -->
-	<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+	<!-- Personal build: local vaults only. Strip every permission that would let the app reach a
+		network or install packages, including ones merged in from the main manifest and libraries.
+		ACCESS_NETWORK_STATE and ACCESS_WIFI_STATE are kept: existing code queries them and would
+		crash without, and they cannot send or receive data. -->
+	<uses-permission
+		android:name="android.permission.INTERNET"
+		tools:node="remove" />
+	<uses-permission
+		android:name="android.permission.ACCESS_LOCAL_NETWORK"
+		tools:node="remove" />
+	<uses-permission
+		android:name="android.permission.REQUEST_INSTALL_PACKAGES"
+		tools:node="remove" />
 
 </manifest>
